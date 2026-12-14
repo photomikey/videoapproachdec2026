@@ -239,8 +239,8 @@
       <div class="ph"><img src="media/photos/ls-17.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/ls-14.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/ls-15.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/ls-18.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/ls-16.jpg" alt="" loading="lazy"></div>
     </div>
     <div class="videos">
-      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
-      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
+      <button class="vid" data-vimeo="1196495458" data-t="479" aria-label="Play video: West Covina High School Graduation"><img src="media/thumbs/livestream-1.jpg" alt="" loading="lazy"><span class="play"><span>West Covina High School Graduation</span></span></button>
+      <button class="vid" data-youtube="QRVOFV4AZk8" data-t="743" aria-label="Play video: San Diego State Basketball"><img src="media/thumbs/livestream-2.jpg" alt="" loading="lazy"><span class="play"><span>San Diego State Basketball</span></span></button>
     </div>
   </div>
 </section>
@@ -271,10 +271,6 @@
     <div class="photos three">
       <div class="ph"><img src="media/photos/ev-19.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/ev-20.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/ev-21.jpg" alt="" loading="lazy"></div>
     </div>
-    <div class="videos">
-      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
-      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
-    </div>
   </div>
 </section>
 
@@ -291,20 +287,25 @@
 <footer>© Video Approach · San Diego, California</footer>
 
 <script>
-  // Click-to-load: a sample video loads its Vimeo player only when clicked.
-  // Fill data-vimeo with the Vimeo video ID, and add an <img> thumbnail inside the button.
+  // Click-to-load: a sample video loads its player only when clicked.
+  // Vimeo: data-vimeo (ID) + optional data-h (private hash). YouTube: data-youtube (ID). Optional data-t = start time in seconds.
   document.querySelectorAll('.vid').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var id = btn.getAttribute('data-vimeo');
-      if (!id) return;
+      var v = btn.getAttribute('data-vimeo'), y = btn.getAttribute('data-youtube');
+      if (!v && !y) return;
+      var h = btn.getAttribute('data-h'), t = btn.getAttribute('data-t');
       var f = document.createElement('iframe');
-      var h = btn.getAttribute('data-h');
-      f.src = 'https://player.vimeo.com/video/' + id + '?autoplay=1' + (h ? '&h=' + h : '');
-      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      if (y) {
+        f.src = 'https://www.youtube-nocookie.com/embed/' + y + '?autoplay=1&rel=0' + (t ? '&start=' + t : '');
+      } else {
+        f.src = 'https://player.vimeo.com/video/' + v + '?autoplay=1' + (h ? '&h=' + h : '') + (t ? '#t=' + t + 's' : '');
+      }
+      f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
       f.allowFullscreen = true;
       btn.replaceChildren(f);
       btn.style.cursor = 'default';
-    }, { once: false });
+    });
   });
 </script>
 </body>
