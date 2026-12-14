@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Approach | San Diego Video Production</title>
+<meta name="description" content="San Diego video production: video storytelling, multicamera livestreams, social media video, and conference and event coverage.">
+<style>
+  :root {
+    --ink: #15171a;
+    --muted: #5b6168;
+    --line: #e4e6e9;
+    --bg: #ffffff;
+    --soft: #f5f6f7;
+    --accent: #002060;
+    --accent2: #5683c4;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
+  nav .brand img { display: block; height: 34px; width: auto; }
+  nav .brand { font-weight: 800; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; font-size: 15px; }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  nav ul a { text-decoration: none; color: var(--muted); }
+  nav ul a:hover { color: var(--ink); }
+  nav .cta { background: var(--accent); color: #fff; padding: 7px 14px; border-radius: 999px; text-decoration: none; font-size: 14px; white-space: nowrap; }
+  @media (max-width: 820px) { nav ul { display: none; } }
+
+  /* Hero */
+  .hero { position: relative; height: min(88vh, 760px); min-height: 480px; overflow: hidden; color: #fff; background: #111; }
+  .hero video, .hero .placeholder-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero .placeholder-bg { object-fit: cover; background: linear-gradient(120deg, #1d2a3a, #3a2420, #1c3330, #1d2a3a); background-size: 300% 300%; animation: drift 18s ease infinite; }
+  @keyframes drift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  @media (prefers-reduced-motion: reduce) { .hero .placeholder-bg { animation: none; } }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,.15) 60%); }
+  .hero .content { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-bottom: 56px; }
+  .hero h1 { font-size: clamp(44px, 8vw, 96px); line-height: 1; margin: 0 0 14px; letter-spacing: -.02em; font-weight: 800; }
+  .hero .tag { font-size: clamp(18px, 2.2vw, 22px); margin: 0 0 22px; opacity: .92; }
+  .contact-line { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  .pill.solid { background: #fff; color: var(--accent); }
+  .pill.ghost { border: 1.5px solid rgba(255,255,255,.7); color: #fff; }
+  .pill small { font-weight: 400; opacity: .85; }
+  .ph-label { position: absolute; top: 16px; right: 16px; z-index: 2; font-size: 12px; background: rgba(0,0,0,.5); padding: 4px 10px; border-radius: 4px; }
+
+  /* Intro */
+  .intro { padding: 88px 0 72px; }
+  .intro p.lede { font-size: clamp(22px, 2.8vw, 32px); line-height: 1.35; max-width: 900px; margin: 0; font-weight: 500; letter-spacing: -.01em; }
+  .intro p.lede em { font-style: normal; color: var(--accent2); }
+  .intro p.sub { color: var(--muted); max-width: 720px; margin: 22px 0 0; font-size: 17px; }
+
+  /* Logos */
+  .logos { background: var(--soft); padding: 48px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 22px; }
+  .logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .logo { height: 84px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 8px; padding: 14px 18px; }
+  .logo img { max-height: 100%; max-width: 100%; object-fit: contain; }
+
+  /* Services */
+  .service { padding: 88px 0; border-bottom: 1px solid var(--line); }
+  .service-head { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: end; margin-bottom: 32px; }
+  @media (max-width: 760px) { .service-head { grid-template-columns: 1fr; gap: 12px; } }
+  .service h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin: 0; letter-spacing: -.02em; }
+  .service-head p { margin: 0; color: var(--muted); font-size: 17px; }
+  .photos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .photos .ph { aspect-ratio: 4 / 3; }
+  .photos .ph:first-child { grid-row: span 2; aspect-ratio: auto; }
+  @media (max-width: 760px) { .photos { grid-template-columns: 1fr 1fr; } .photos .ph:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 9; } }
+  .photos.three { grid-template-columns: 2fr 1fr; }
+  @media (max-width: 760px) { .photos.three { grid-template-columns: 1fr 1fr; } }
+  .ph { background: linear-gradient(135deg, #dfe3e7, #eef0f2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #8a9097; font-size: 13px; overflow: hidden; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+
+  /* Click-to-load video */
+  .vid { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #1b1e22; cursor: pointer; border: 0; padding: 0; width: 100%; color: #fff; font: inherit; }
+  .vid img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; }
+  .vid .play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+  .vid .play::before { content: ""; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%2315171a'/%3E%3C/svg%3E") center / 28px no-repeat; transition: transform .15s; }
+  .vid:hover .play::before { transform: scale(1.08); }
+  .vid .play span { font-size: 14px; font-weight: 600; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+  .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* Contact */
+  .contact { background: var(--accent); color: #fff; padding: 96px 0; text-align: center; }
+  .contact h2 { font-size: clamp(32px, 5vw, 52px); margin: 0 0 12px; letter-spacing: -.02em; }
+  .contact p { color: #b9bec4; margin: 0 0 32px; font-size: 18px; }
+  .contact .contact-line { justify-content: center; }
+  footer { background: var(--accent); color: #9fb0cc; font-size: 13px; text-align: center; padding: 0 0 32px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="media/logo.png" alt="Video Approach" height="34"></a>
+    <ul>
+      <li><a href="#storytelling">Storytelling</a></li>
+      <li><a href="#livestream">Livestream</a></li>
+      <li><a href="#social">Social</a></li>
+      <li><a href="#events">Events</a></li>
+    </ul>
+    <a class="cta" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <video autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true">
+    <source src="media/hero-loop.mp4" type="video/mp4">
+  </video>
+  <div class="content">
+    <div class="wrap">
+      <h1>Video Approach</h1>
+      <p class="tag">Video production for the work that shapes San Diego.</p>
+      <div class="contact-line">
+        <a class="pill solid" href="tel:+16199284336">619-92-VIDEO <small>(619-928-4336)</small></a>
+        <a class="pill ghost" href="mailto:Mike@VideoApproach.com">Mike@VideoApproach.com</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap">
+    <p class="lede">We tell the stories behind the projects, programs and people that keep a region moving, <em>clearly, honestly and on deadline.</em></p>
+    <p class="sub">Video Approach is a San Diego production company led by seven-time Emmy winner Mike Watson. For more than 17 years we've brought 30 years of broadcast experience to everything from a two-minute story to a full multicamera livestream.</p>
+  </div>
+</section>
+
+<section class="logos">
+  <div class="wrap">
+    <p class="eyebrow">Clients we've worked with</p>
+    <div class="logo-grid">
+      <div class="logo"><img src="media/logos/port-of-san-diego.png" alt="Port of San Diego" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/sandag.png" alt="SANDAG" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/sbcta.png" alt="SBCTA" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/rctc.png" alt="RCTC" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/san-diego-working-waterfront.png" alt="San Diego Working Waterfront" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/city-of-menifee.png" alt="City of Menifee" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/city-of-lake-elsinore.png" alt="City of Lake Elsinore" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/encina-wastewater-authority.png" alt="Encina Wastewater Authority" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/sdsu.png" alt="SDSU" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/university-of-san-diego.png" alt="University of San Diego" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/california-western-school-of-law.png" alt="California Western School of Law" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/scu-health-sciences.png" alt="SCU Health Sciences" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/west-covina-unified.png" alt="West Covina Unified" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/charter-schools-development-center.png" alt="Charter Schools Development Center" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/aia-california.png" alt="AIA California" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/bia-san-diego.png" alt="BIA San Diego" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/homefed.png" alt="HomeFed" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/rancho-santa-fe-association.png" alt="Rancho Santa Fe Association" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/experian.png" alt="Experian" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/bodewell-group.png" alt="Bodewell Group" loading="lazy"></div>
+      <div class="logo"><img src="media/logos/alzheimers-association.png" alt="Alzheimers Association" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="service" id="storytelling">
+  <div class="wrap">
+    <div class="service-head">
+      <h2>Video Storytelling</h2>
+      <p>A video story puts real people on camera to show why a project, program or place matters. We handle it start to finish, from planning and interviews to location shooting and editing, so the finished piece is ready for the public, your board or your funders.</p>
+    </div>
+    <div class="photos">
+      <div class="ph"><img src="media/photos/st-06.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-03.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-09.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-11.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-05.jpg" alt="" loading="lazy"></div>
+    </div>
+    <div class="videos">
+      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
+      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="service" id="livestream">
+  <div class="wrap">
+    <div class="service-head">
+      <h2>Multicam Livestream</h2>
+      <p>A multicam livestream sends your event out live as it happens, with several cameras switched in real time like a TV broadcast. Viewers watch from anywhere, on your website, YouTube or social channels, and you keep a finished recording afterward.</p>
+    </div>
+    <div class="photos">
+      <div class="ph"><img src="media/photos/ls-17.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/ls-14.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/ls-15.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/ls-18.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/ls-16.jpg" alt="" loading="lazy"></div>
+    </div>
+    <div class="videos">
+      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
+      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="service" id="social">
+  <div class="wrap">
+    <div class="service-head">
+      <h2>Social Media Video</h2>
+      <p>Social media video is short, attention-grabbing video made for phones: vertical formats, captions for people watching with the sound off, and fast turnaround. It reaches your community where they already scroll.</p>
+    </div>
+    <div class="photos">
+      <div class="ph"><img src="media/photos/st-08.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-02.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-12.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-13.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-04.jpg" alt="" loading="lazy"></div>
+    </div>
+    <div class="videos">
+      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
+      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="service" id="events">
+  <div class="wrap">
+    <div class="service-head">
+      <h2>Conferences &amp; Events</h2>
+      <p>We cover conferences, summits and public events from start to finish. We record every session, run the on-site screens and sound, and turn around highlight reels you can share while the event is still fresh.</p>
+    </div>
+    <div class="photos three">
+      <div class="ph"><img src="media/photos/ev-19.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/ev-20.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/ev-21.jpg" alt="" loading="lazy"></div>
+    </div>
+    <div class="videos">
+      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
+      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk about your project.</h2>
+    <p>Call, text or email. We'll get back to you within one business day.</p>
+    <div class="contact-line">
+      <a class="pill solid" href="tel:+16199284336">619-92-VIDEO <small>(619-928-4336)</small></a>
+      <a class="pill ghost" href="mailto:Mike@VideoApproach.com">Mike@VideoApproach.com</a>
+    </div>
+  </div>
+</section>
+<footer>© Video Approach · San Diego, California</footer>
+
+<script>
+  // Click-to-load: a sample video loads its Vimeo player only when clicked.
+  // Fill data-vimeo with the Vimeo video ID, and add an <img> thumbnail inside the button.
+  document.querySelectorAll('.vid').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-vimeo');
+      if (!id) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://player.vimeo.com/video/' + id + '?autoplay=1';
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      btn.replaceChildren(f);
+      btn.style.cursor = 'default';
+    }, { once: false });
+  });
+</script>
+</body>
+</html>
