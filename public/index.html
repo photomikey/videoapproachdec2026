@@ -7,13 +7,13 @@
 <meta name="description" content="San Diego video production: video storytelling, multicamera livestreams, social media video, and conference and event coverage.">
 <style>
   :root {
-    --ink: #15171a;
-    --muted: #5b6168;
-    --line: #e4e6e9;
-    --bg: #ffffff;
-    --soft: #f5f6f7;
+    --ink: #f2f3f5;
+    --muted: #a4abb3;
+    --line: #25292e;
+    --bg: #0f1113;
+    --soft: #16191c;
     --accent: #002060;
-    --accent2: #5683c4;
+    --accent2: #7ea3dc;
     --max: 1120px;
   }
   * { box-sizing: border-box; }
@@ -27,10 +27,10 @@
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
   nav .brand img { display: block; height: 34px; width: auto; }
   nav .brand { font-weight: 800; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; font-size: 15px; }
-  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  nav ul { display: flex; gap: 44px; list-style: none; margin: 0; padding: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
   nav ul a { text-decoration: none; color: var(--muted); }
   nav ul a:hover { color: var(--ink); }
-  nav .cta { background: var(--accent); color: #fff; padding: 7px 14px; border-radius: 999px; text-decoration: none; font-size: 14px; white-space: nowrap; }
+  nav .cta { background: var(--accent); color: #fff; padding: 8px 18px; border-radius: 999px; text-decoration: none; font-size: 13px; white-space: nowrap; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
   @media (max-width: 820px) { nav ul { display: none; } }
 
   /* Hero */
@@ -42,7 +42,7 @@
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,.15) 60%); }
   .hero .content { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding-bottom: 56px; }
   .hero h1 { margin: 0 0 18px; line-height: 0; }
-  .hero h1 img { width: clamp(240px, 38vw, 500px); height: auto; filter: drop-shadow(0 2px 10px rgba(0,0,0,.35)); }
+  .hero h1 img { width: clamp(160px, 25vw, 335px); height: auto; filter: drop-shadow(0 2px 10px rgba(0,0,0,.35)); }
   .hero .tag { font-size: clamp(18px, 2.2vw, 22px); margin: 0 0 22px; opacity: .92; }
   .contact-line { display: flex; flex-wrap: wrap; gap: 12px; }
   .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 16px; }
@@ -60,7 +60,11 @@
   /* Logos */
   .logos { background: var(--soft); padding: 48px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 22px; }
-  .logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+  .logo-track { display: flex; gap: 12px; width: max-content; animation: scroll-logos 60s linear infinite; }
+  .logo-track .logo { flex: 0 0 180px; }
+  @keyframes scroll-logos { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 6px)); } }
+  @media (prefers-reduced-motion: reduce) { .logo-track { animation: none; flex-wrap: wrap; width: auto; } .logo-track .dup { display: none; } }
   .logo { height: 84px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 8px; padding: 14px 18px; }
   .logo img { max-height: 100%; max-width: 100%; object-fit: contain; }
 
@@ -78,6 +82,8 @@
   @media (max-width: 760px) { .photos.three { grid-template-columns: 1fr 1fr; } }
   .ph { background: linear-gradient(135deg, #dfe3e7, #eef0f2); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #8a9097; font-size: 13px; overflow: hidden; }
   .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .videos.vertical { grid-template-columns: repeat(auto-fill, minmax(200px, 280px)); }
+  .vid.tall { aspect-ratio: 9 / 16; }
   .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
 
   /* Click-to-load video */
@@ -95,6 +101,26 @@
   .contact p { color: #b9bec4; margin: 0 0 32px; font-size: 18px; }
   .contact .contact-line { justify-content: center; }
   footer { background: var(--accent); color: #9fb0cc; font-size: 13px; text-align: center; padding: 0 0 32px; }
+
+  .photos .ph:first-child img { transition: transform .6s ease; }
+  .photos .ph:first-child:hover img { transform: scale(1.08); }
+  @media (prefers-reduced-motion: reduce) { .photos .ph:first-child img { transition: none; } }
+  .trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .trio .stack { display: grid; grid-template-rows: 1fr 1fr; gap: 12px; }
+  .trio .stack .ph { aspect-ratio: auto; height: 100%; }
+  @media (max-width: 760px) { .trio { grid-template-columns: 1fr 1fr; } .trio .stack { grid-column: span 2; grid-row: 2; grid-template-rows: none; grid-template-columns: 1fr 1fr; } .trio .stack .ph { aspect-ratio: 4 / 3; } }
+  /* Dark theme adjustments */
+  nav { background: rgba(15,17,19,.88); }
+  nav ul a:hover { color: #fff; }
+  nav .cta { background: #fff; color: #0f1113; }
+  .logos { background: var(--soft); }
+  .marquee { -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+  .logo { background: #fff; }
+  .service:nth-of-type(even) { background: var(--soft); }
+  .ph { background: #1c1f23; color: #6b7178; }
+  .vid { background: #1c1f23; }
+  .contact { background: #0a1a3d; }
+  footer { background: #0a1a3d; color: #8597b8; }
 </style>
 </head>
 <body>
@@ -138,28 +164,51 @@
 <section class="logos">
   <div class="wrap">
     <p class="eyebrow">Clients we've worked with</p>
-    <div class="logo-grid">
-      <div class="logo"><img src="media/logos/port-of-san-diego.png" alt="Port of San Diego" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/sandag.png" alt="SANDAG" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/sbcta.png" alt="SBCTA" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/rctc.png" alt="RCTC" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/san-diego-working-waterfront.png" alt="San Diego Working Waterfront" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/city-of-menifee.png" alt="City of Menifee" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/city-of-lake-elsinore.png" alt="City of Lake Elsinore" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/encina-wastewater-authority.png" alt="Encina Wastewater Authority" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/sdsu.png" alt="SDSU" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/university-of-san-diego.png" alt="University of San Diego" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/california-western-school-of-law.png" alt="California Western School of Law" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/scu-health-sciences.png" alt="SCU Health Sciences" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/west-covina-unified.png" alt="West Covina Unified" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/charter-schools-development-center.png" alt="Charter Schools Development Center" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/aia-california.png" alt="AIA California" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/bia-san-diego.png" alt="BIA San Diego" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/homefed.png" alt="HomeFed" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/rancho-santa-fe-association.png" alt="Rancho Santa Fe Association" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/experian.png" alt="Experian" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/bodewell-group.png" alt="Bodewell Group" loading="lazy"></div>
-      <div class="logo"><img src="media/logos/alzheimers-association.png" alt="Alzheimers Association" loading="lazy"></div>
+    <div class="marquee">
+    <div class="logo-track">
+      <div class="logo"><img src="media/logos/port-of-san-diego.png" alt="Port of San Diego"></div>
+      <div class="logo"><img src="media/logos/sandag.png" alt="SANDAG"></div>
+      <div class="logo"><img src="media/logos/sbcta.png" alt="SBCTA"></div>
+      <div class="logo"><img src="media/logos/rctc.png" alt="RCTC"></div>
+      <div class="logo"><img src="media/logos/san-diego-working-waterfront.png" alt="San Diego Working Waterfront"></div>
+      <div class="logo"><img src="media/logos/city-of-menifee.png" alt="City of Menifee"></div>
+      <div class="logo"><img src="media/logos/city-of-lake-elsinore.png" alt="City of Lake Elsinore"></div>
+      <div class="logo"><img src="media/logos/encina-wastewater-authority.png" alt="Encina Wastewater Authority"></div>
+      <div class="logo"><img src="media/logos/sdsu.png" alt="SDSU"></div>
+      <div class="logo"><img src="media/logos/university-of-san-diego.png" alt="University of San Diego"></div>
+      <div class="logo"><img src="media/logos/california-western-school-of-law.png" alt="California Western School of Law"></div>
+      <div class="logo"><img src="media/logos/scu-health-sciences.png" alt="SCU Health Sciences"></div>
+      <div class="logo"><img src="media/logos/west-covina-unified.png" alt="West Covina Unified"></div>
+      <div class="logo"><img src="media/logos/charter-schools-development-center.png" alt="Charter Schools Development Center"></div>
+      <div class="logo"><img src="media/logos/aia-california.png" alt="AIA California"></div>
+      <div class="logo"><img src="media/logos/bia-san-diego.png" alt="BIA San Diego"></div>
+      <div class="logo"><img src="media/logos/homefed.png" alt="HomeFed"></div>
+      <div class="logo"><img src="media/logos/rancho-santa-fe-association.png" alt="Rancho Santa Fe Association"></div>
+      <div class="logo"><img src="media/logos/experian.png" alt="Experian"></div>
+      <div class="logo"><img src="media/logos/bodewell-group.png" alt="Bodewell Group"></div>
+      <div class="logo"><img src="media/logos/alzheimers-association.png" alt="Alzheimers Association"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/port-of-san-diego.png" alt="" data-alt="Port of San Diego"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/sandag.png" alt="" data-alt="SANDAG"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/sbcta.png" alt="" data-alt="SBCTA"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/rctc.png" alt="" data-alt="RCTC"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/san-diego-working-waterfront.png" alt="" data-alt="San Diego Working Waterfront"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/city-of-menifee.png" alt="" data-alt="City of Menifee"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/city-of-lake-elsinore.png" alt="" data-alt="City of Lake Elsinore"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/encina-wastewater-authority.png" alt="" data-alt="Encina Wastewater Authority"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/sdsu.png" alt="" data-alt="SDSU"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/university-of-san-diego.png" alt="" data-alt="University of San Diego"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/california-western-school-of-law.png" alt="" data-alt="California Western School of Law"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/scu-health-sciences.png" alt="" data-alt="SCU Health Sciences"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/west-covina-unified.png" alt="" data-alt="West Covina Unified"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/charter-schools-development-center.png" alt="" data-alt="Charter Schools Development Center"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/aia-california.png" alt="" data-alt="AIA California"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/bia-san-diego.png" alt="" data-alt="BIA San Diego"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/homefed.png" alt="" data-alt="HomeFed"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/rancho-santa-fe-association.png" alt="" data-alt="Rancho Santa Fe Association"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/experian.png" alt="" data-alt="Experian"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/bodewell-group.png" alt="" data-alt="Bodewell Group"></div>
+      <div class="logo dup" aria-hidden="true"><img src="media/logos/alzheimers-association.png" alt="" data-alt="Alzheimers Association"></div>
+    </div>
     </div>
   </div>
 </section>
@@ -174,8 +223,8 @@
       <div class="ph"><img src="media/photos/st-06.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-03.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-09.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-11.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-05.jpg" alt="" loading="lazy"></div>
     </div>
     <div class="videos">
-      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
-      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
+      <button class="vid" data-vimeo="1202557444" data-h="91cd4826ca" aria-label="Play video: Rancho Santa Fe Art Jury"><img src="media/thumbs/story-1.jpg" alt="" loading="lazy"><span class="play"><span>Rancho Santa Fe Art Jury</span></span></button>
+      <button class="vid" data-vimeo="767489963" data-h="7d807e86f2" aria-label="Play video: John Muir Charter School"><img src="media/thumbs/story-2.jpg" alt="" loading="lazy"><span class="play"><span>John Muir Charter School</span></span></button>
     </div>
   </div>
 </section>
@@ -202,12 +251,13 @@
       <h2>Social Media Video</h2>
       <p>Social media video is short, attention-grabbing video made for phones: vertical formats, captions for people watching with the sound off, and fast turnaround. It reaches your community where they already scroll.</p>
     </div>
-    <div class="photos">
-      <div class="ph"><img src="media/photos/st-08.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-02.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-12.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-13.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-04.jpg" alt="" loading="lazy"></div>
+    <div class="photos three">
+      <div class="ph"><img src="media/photos/st-08.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-02.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-12.jpg" alt="" loading="lazy"></div>
     </div>
-    <div class="videos">
-      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
-      <button class="vid" data-vimeo=""><span class="play"><span>Sample video</span></span></button>
+    <div class="trio">
+      <button class="vid tall" data-vimeo="1248842274" data-h="5e337379ac" aria-label="Play video: CSDC Conference Wrap-Up"><img src="media/thumbs/social-1.jpg" alt="" loading="lazy"><span class="play"><span>CSDC Conference Wrap-Up</span></span></button>
+      <div class="stack"><div class="ph"><img src="media/photos/st-13.jpg" alt="" loading="lazy"></div><div class="ph"><img src="media/photos/st-04.jpg" alt="" loading="lazy"></div></div>
+      <button class="vid tall" data-vimeo="1231822881" data-h="ee063abb6c" aria-label="Play video: Escaya: Welcome Home"><img src="media/thumbs/social-2.jpg" alt="" loading="lazy"><span class="play"><span>Escaya: Welcome Home</span></span></button>
     </div>
   </div>
 </section>
@@ -248,7 +298,8 @@
       var id = btn.getAttribute('data-vimeo');
       if (!id) return;
       var f = document.createElement('iframe');
-      f.src = 'https://player.vimeo.com/video/' + id + '?autoplay=1';
+      var h = btn.getAttribute('data-h');
+      f.src = 'https://player.vimeo.com/video/' + id + '?autoplay=1' + (h ? '&h=' + h : '');
       f.allow = 'autoplay; fullscreen; picture-in-picture';
       f.allowFullscreen = true;
       btn.replaceChildren(f);
