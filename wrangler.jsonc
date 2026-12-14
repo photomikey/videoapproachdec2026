@@ -1,5 +1,12 @@
 {
   "name": "videoapproachdec2026",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "assets": { "directory": "./public" },
+  // Preview copy: the "preview" branch deploys with `wrangler deploy --env preview`
+  // to the Worker "videoapproachdec2026-preview" at preview.videoapproach.com.
+  "env": {
+    "preview": {
+      "routes": [{ "pattern": "preview.videoapproach.com", "custom_domain": true }]
+    }
+  }
 }
