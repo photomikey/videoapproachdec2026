@@ -1,7 +1,7 @@
 {
   "name": "videoapproachdec2026",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" },
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
   // Preview copy: the "preview" branch deploys with `wrangler deploy --env preview`
   // to the Worker "videoapproachdec2026-preview" at preview.videoapproach.com.
   "env": {
